@@ -1,0 +1,13 @@
+ignore:
+  # sequelize only uses uuid v1/v4, advisory is for v3/v5/v6 with buf
+  - vulnerability: GHSA-w5hq-g745-h8pq
+    package:
+      name: uuid
+      version: 8.3.2
+  # from web3, no user input reaches zod
+  - vulnerability: GHSA-mrhx-c7xc-m3w5
+    package:
+      name: zod
+      version: 3.25.76
+  # busybox wget, not used, no fix yet
+  - vulnerability: CVE-2025-60876

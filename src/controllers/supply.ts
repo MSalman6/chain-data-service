@@ -24,7 +24,7 @@ const BLOCK_REWARD_ABI = [
         "outputs": [{"name": "", "type": "uint256"}],
         "type": "function"
     }
-];
+] as const;
 
 const DAO_HIGHMAJORITY_ABI = [
     {
@@ -34,7 +34,7 @@ const DAO_HIGHMAJORITY_ABI = [
         "outputs": [{"name": "", "type": "uint256"}],
         "type": "function"
     }
-];
+] as const;
 
 // Initialize Web3 with RPC endpoint
 const RPC_URL = process.env.RPC_URL || 'http://localhost:8545';
@@ -65,7 +65,7 @@ const getCirculating = async (req: Request, res: Response) => {
         
         // Get BlockReward contract instance
         const blockRewardContract = new web3.eth.Contract(
-            BLOCK_REWARD_ABI as any,
+            BLOCK_REWARD_ABI,
             BLOCK_REWARD_ADDRESS as string
         );
         
@@ -74,8 +74,8 @@ const getCirculating = async (req: Request, res: Response) => {
         const reinsertPotWei = await blockRewardContract.methods.reinsertPot().call();
         
         // Convert from Wei to Ether
-        const deltaPot = parseFloat(web3.utils.fromWei(deltaPotWei as string, 'ether'));
-        const reinsertPot = parseFloat(web3.utils.fromWei(reinsertPotWei as string, 'ether'));
+        const deltaPot = parseFloat(web3.utils.fromWei(deltaPotWei, 'ether'));
+        const reinsertPot = parseFloat(web3.utils.fromWei(reinsertPotWei, 'ether'));
         
         // Calculate circulating supply
         const circulating = maxCoins - deltaPot - reinsertPot;
@@ -95,13 +95,13 @@ const getDeltaPot = async (req: Request, res: Response) => {
     try {        
         // Get BlockReward contract instance
         const blockRewardContract = new web3.eth.Contract(
-            BLOCK_REWARD_ABI as any,
+            BLOCK_REWARD_ABI,
             BLOCK_REWARD_ADDRESS as string
         );
         
         // Get delta pot value
         const deltaPotWei = await blockRewardContract.methods.deltaPot().call();
-        const deltaPot = parseFloat(web3.utils.fromWei(deltaPotWei as string, 'ether'));
+        const deltaPot = parseFloat(web3.utils.fromWei(deltaPotWei, 'ether'));
         
         res.set('Content-Type', 'text/plain');
         res.send(deltaPot.toString());
@@ -118,13 +118,13 @@ const getReinsertPot = async (req: Request, res: Response) => {
     try {
         // Get BlockReward contract instance
         const blockRewardContract = new web3.eth.Contract(
-            BLOCK_REWARD_ABI as any,
+            BLOCK_REWARD_ABI,
             BLOCK_REWARD_ADDRESS as string
         );
         
         // Get reinsert pot value
         const reinsertPotWei = await blockRewardContract.methods.reinsertPot().call();
-        const reinsertPot = parseFloat(web3.utils.fromWei(reinsertPotWei as string, 'ether'));
+        const reinsertPot = parseFloat(web3.utils.fromWei(reinsertPotWei, 'ether'));
         
         res.set('Content-Type', 'text/plain');
         res.send(reinsertPot.toString());
@@ -156,7 +156,7 @@ const getDaoPot = async (req: Request, res: Response) => {
     try {
         // Get Dao contract instance
         const highMajorityContract = new web3.eth.Contract(
-            DAO_HIGHMAJORITY_ABI as any,
+            DAO_HIGHMAJORITY_ABI,
             (DAO_HIGHMAJORITY_ADDRESS as string).toLowerCase()
         );
 
@@ -200,7 +200,7 @@ const getRewardsPot = async (req: Request, res: Response) => {
     try {
         // Get BlockReward contract instance
         const blockRewardContract = new web3.eth.Contract(
-            BLOCK_REWARD_ABI as any,
+            BLOCK_REWARD_ABI,
             BLOCK_REWARD_ADDRESS as string
         );
         
@@ -209,8 +209,8 @@ const getRewardsPot = async (req: Request, res: Response) => {
         const reinsertPotWei = await blockRewardContract.methods.reinsertPot().call();
         
         // Convert from Wei to Ether
-        const deltaPot = parseFloat(web3.utils.fromWei(deltaPotWei as string, 'ether'));
-        const reinsertPot = parseFloat(web3.utils.fromWei(reinsertPotWei as string, 'ether'));
+        const deltaPot = parseFloat(web3.utils.fromWei(deltaPotWei, 'ether'));
+        const reinsertPot = parseFloat(web3.utils.fromWei(reinsertPotWei, 'ether'));
 
         const rewardsPot = deltaPot + reinsertPot;
 
