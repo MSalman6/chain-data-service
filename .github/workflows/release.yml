@@ -21,6 +21,8 @@ jobs:
   container:
     name: Container
     needs: ci
+    with:
+      platforms: linux/amd64,linux/arm64
     uses: MSalman6/devops/.github/workflows/container-release.yml@ci/container-release
     permissions:
       contents: read
